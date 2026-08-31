@@ -6,19 +6,19 @@ This WordPress plugin allows you to remove a specific widget title by writing ! 
 
 ![Illustration: Remove Widget Title Plugin for WordPress](http://plugins.svn.wordpress.org/remove-widget-title-inventivo/assets/screenshot-1.png)
 
-Visit our <a href="https://www.inventivo.de/wordpress-agentur/wordpress-plugins">website</a> in order to find more handy and free WordPress plugins.
+Visit our <a href="https://www.inventivo.de/webseiten/wordpress-plugins">website</a> in order to find more handy and free WordPress plugins.
 
 Our plugin are small and simple:
 - Responsive - fits to all screens
 - Easy configuration
-- Lighweight code
+- Lightweight code
 
 Remove Widget Title Plugin now!
 
 **Small and simple:**
 * Responsive - fits to all screens
 * Easy configuration
-* Lighweight code
+* Lightweight code
 
 **Get your copy of the Cookie notice GDPR Plugin now!**
 
@@ -28,7 +28,7 @@ Remove Widget Title Plugin now!
 ### Prerequisites
 
 * WordPress 3.0 and later
-* Tested up to: 5.5.2
+* Tested up to: 5.7.1
 
 ### Installing
 
@@ -63,4 +63,4 @@ For the versions available, see the [tags on this repository](https://github.com
 
 ## NOTE
 
-INSTALLING THIS PLUGIN ALONE DOES NOT MAKE YOUR SITE GDPR COMPLIANT. PLEASE CONSULT A LAWER IF YOU ARE NOT SURE WHAT TO DO.
+INSTALLING THIS PLUGIN ALONE DOES NOT MAKE YOUR SITE GDPR COMPLIANT. PLEASE CONSULT A LAWYER IF YOU ARE NOT SURE WHAT TO DO.

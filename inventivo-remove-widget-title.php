@@ -1,15 +1,16 @@
 <?php /*
 Contributors: inventivogermany
 Plugin Name:  Remove Widget Title | inventivo
-Plugin URI:   https://www.inventivo.de/wordpress-agentur/wordpress-plugins
+Plugin URI:   https://www.inventivo.de/webseiten/wordpress-plugins
 Description:  Remove specific widget titles
-Version:      0.0.3
+Version:      1.0.3
 Author:       Nils Harder
 Author URI:   https://www.inventivo.de
 Tags: remove widget title
-Requires at least: 3.0
-Tested up to: 5.2.2
-Stable tag: 0.0.3
+Requires at least: 5.0
+Requires PHP: 7.4
+Tested up to: 7.1
+Stable tag: 1.0.3
 Text Domain: inventivo-remove-widget-title
 Domain Path: /languages
 License:      GPL2
@@ -38,16 +39,79 @@ class InventivoRemoveWidgetTitle
 {
     public function __construct()
     {
-        add_action('widget_title', array($this, 'invRemoveWidgetTitle'));
+        add_filter('widget_title', array($this, 'invRemoveWidgetTitle'));
+        add_action('admin_notices', array($this, 'admin_notice_get_pro'));
+        add_action('admin_enqueue_scripts', array($this, 'inv_admin_style'));
+        add_action( 'admin_init', array($this, 'notice_dismissed') );
+        register_deactivation_hook( __FILE__, array($this, 'plugin_deactivate') );
     }
     
     public function invRemoveWidgetTitle($widgetTitle)
     {
-        if (substr($widgetTitle, 0, 1) == '!') {
-            return;
-        } else {
-            return($widgetTitle);
+        $widgetTitle = (string) $widgetTitle;
+
+        if ( '' !== $widgetTitle && '!' === substr( $widgetTitle, 0, 1 ) ) {
+            return '';
         }
+
+        return $widgetTitle;
+    }
+
+    public function admin_notice_get_pro() {
+        $user_id = get_current_user_id();
+        if (!get_user_meta( $user_id, 'inv_notice_dismissed')) {
+            echo '<div class="notice notice-success is-dismissible">
+                <div class="hreflang-x-default-tag-for-wpml-inventivo-wrapper">
+                    <div class="hreflang-x-default-tag-for-wpml-inventivo-element">
+                        <a href="https://www.inventivo.de/webseiten/wordpress-plugins" target="_blank">
+                            <img src="' . esc_url( plugins_url( 'admin/images/icon-256x256-1.png', __FILE__ ) ) . '" />
+                        </a>
+                    </div>
+                    <div class="hreflang-x-default-tag-for-wpml-inventivo-element">
+                        <h2>More free WordPress plugins</h2>
+                        <p><strong>Thanks for using this plugin.</strong><br />
+                        We build small and focused WordPress plugins and publish them for free.<br />
+                        </p>
+                        <p>
+                            <a class="wp-core-ui button" target="_blank" href="https://www.inventivo.de/webseiten/wordpress-plugins" style="color: #FFFFFF; background: #A6CE38; border-color: #A6CE38">
+                            See all our plugins
+                            </a>
+                            <br /><br />
+                            <a href="' . esc_url( wp_nonce_url( add_query_arg( 'inv-notice-dismissed', '1' ), 'inv_notice_dismiss' ) ) . '" style="color: #AAAAAA;">Dismiss</a>
+                        </p>
+                    </div>
+                </div>
+            </div>';
+        }
+    }
+
+    public function inv_admin_style() {
+        wp_enqueue_style('inventivo-remove-widget-title-admin-styles', plugins_url('admin/css/admin-styles.css', __FILE__));
+    }
+
+    public function notice_dismissed()
+    {
+        if ( ! isset( $_GET['inv-notice-dismissed'] ) ) {
+            return;
+        }
+
+        if ( ! current_user_can( 'read' ) ) {
+            return;
+        }
+
+        $nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+
+        if ( ! wp_verify_nonce( $nonce, 'inv_notice_dismiss' ) ) {
+            return;
+        }
+
+        add_user_meta( get_current_user_id(), 'inv_notice_dismissed', 'true', true );
+    }
+
+    public function plugin_deactivate()
+    {
+        $user_id = get_current_user_id();
+        delete_user_meta($user_id, 'inv_notice_dismissed');
     }
 }
 
