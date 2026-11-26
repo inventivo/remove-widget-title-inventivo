@@ -9,7 +9,6 @@ Author URI:   https://www.inventivo.de
 Tags: remove widget title
 Requires at least: 5.0
 Requires PHP: 7.4
-Tested up to: 7.1
 Stable tag: 1.0.3
 Text Domain: inventivo-remove-widget-title
 Domain Path: /languages
