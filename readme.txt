@@ -3,14 +3,14 @@ Contributors: inventivogermany
 Plugin Name:  Remove Widget Title | inventivo
 Plugin URI:   https://www.inventivo.de/webseiten/wordpress-plugins
 Description:  Remove specific widget titles
-Version:      1.0.3
+Version:      1.0.4
 Author:       Nils Harder
 Author URI:   https://www.inventivo.de
 Tags: remove widget title
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Text Domain: inventivo-remove-widget-title
 Domain Path: /languages
 License:      GPL2
@@ -48,7 +48,7 @@ Use WordPress' Add New Plugin feature, searching "Remove Widget Title | inventiv
 1. Unzip the archive on your computer  
 2. Upload `inventivo-remove-widget-title` directory to the `/wp-content/plugins/` directory
 3. Activate the plugin through the 'Plugins' menu in WordPress
-4. Go to Settings -> Cookie Notice | inventivo and customize colors and texts as needed
+4. Insert an ! into the widget's title field to hide the title
 
 == Frequently Asked Questions ==
 
@@ -58,6 +58,7 @@ Use WordPress' Add New Plugin feature, searching "Remove Widget Title | inventiv
 
 == Changelog ==
 
+1.0.4 Removed the close icon of the admin notice, which hid it only until the next page. The Dismiss link hides it permanently. Corrected the installation notes.
 1.0.3 Tested with WordPress 7.1 on PHP 7.4, 8.3 and 8.4. The title filter is now registered with add_filter and returns an empty string instead of null, which removes deprecation notices on PHP 8.1 and newer. Dismissing the admin notice now requires a valid nonce, which closes a request forgery gap without locking out editors and authors. Please note: the filter applies to classic widgets only, not to block widgets. The admin notice now links to a page that exists again, and its stylesheet uses a plugin specific handle so it no longer collides with our other plugins.
 1.0.1 Ability to dismiss admin notice persistently.
 
